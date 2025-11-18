@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>succes</title>
+    <link rel="stylesheet" href="style/css.css">
+</head>
+
+<body>
+    <div class="container">
+        <div id="userInfo"></div>
+        <button id="logoutbtn" class="button">
+            Đăng xuất
+        </button>
+    </div>
+    <script>
+        
+        const userInfo = document.getElementById("userInfo");
+        // hiện thị thông tin
+        const user = JSON.parse(localStorage.getItem("user"));
+        if (user) {
+            userInfo.innerHTML=
+                `
+        <p> Họ và tên: ${user.name} </p>
+        <p> Email: ${user.email} </p>
+        `;
+        }
+        function logout(){
+            localStorage.removeItem("user");
+            window.location.href="index.html";
+        }
+        document.getElementById('logoutbtn').onclick=function(){
+            window.location.href="index.html";
+        };
+    </script>
+</body>
+
+</html>
